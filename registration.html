@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التسجيل - أكاديمية طريق الحرير</title>
+    <link rel="stylesheet" href="registration.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getFirestore, collection, addDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+        import { getStorage } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js';
+        
+        // Your Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBqJVJzjlvU5Z1Z1Z1Z1Z1Z1Z1Z1Z1",
+            authDomain: "your-project.firebaseapp.com",
+            projectId: "your-project-id",
+            storageBucket: "your-project.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "1:123456789:web:abcdef123456789"
+        };
+        
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const storage = getStorage(app);
+        
+        // Make Firebase available globally
+        window.db = db;
+        window.storage = storage;
+        window.addDoc = addDoc;
+        window.collection = collection;
+    </script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="https://via.placeholder.com/150x60/2c3e50/FFFFFF?text=أكاديمية+طريق+الحرير" alt="أكاديمية طريق الحرير">
+                    </a>
+                </div>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html#home">الرئيسية</a></li>
+                        <li><a href="index.html#about">من نحن</a></li>
+                        <li><a href="index.html#courses">الدورات</a></li>
+                        <li><a href="index.html#contact">اتصل بنا</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Registration Section -->
+    <section class="registration-section">
+        <div class="container">
+            <div class="registration-container">
+                <!-- Header -->
+                <div class="registration-header">
+                    <h1 class="registration-title">التسجيل في الأكاديمية</h1>
+                    <p class="registration-subtitle">انضم إلى أكاديمية طريق الحرير وابدأ رحلتك التعليمية معنا</p>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <div class="progress-steps">
+                        <div class="step active" data-step="1">
+                            <span class="step-number">1</span>
+                            <span class="step-text">المعلومات الشخصية</span>
+                        </div>
+                        <div class="step" data-step="2">
+                            <span class="step-number">2</span>
+                            <span class="step-text">المعلومات التعليمية</span>
+                        </div>
+                        <div class="step" data-step="3">
+                            <span class="step-number">3</span>
+                            <span class="step-text">اختيار الدورة</span>
+                        </div>
+                        <div class="step" data-step="4">
+                            <span class="step-number">4</span>
+                            <span class="step-text">معلومات الدفع</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Content -->
+                <div class="form-content">
+                    <form id="registration-form">
+                        <!-- Step 1: Personal Information -->
+                        <div class="form-step active" data-step="1">
+                            <h2>المعلومات الشخصية</h2>
+                            <p>يرجى ملء جميع البيانات المطلوبة بدقة</p>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label required">الاسم</label>
+                                    <input type="text" class="form-control" name="firstName" required>
+                                    <div class="error-message"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label required">اللقب</label>
+                                    <input type="text" class="form-control" name="lastName" required>
+                                    <div class="error-message"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label required">البريد الإلكتروني</label>
+                                    <input type="email" class="form-control" name="email" required>
+                                    <div class="error-message"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label required">رقم الهاتف</label>
+                                    <input type="tel" class="form-control" name="phone" required>
+                                    <div class="error-message"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label required">رقم الهوية الوطنية</label>
+                                    <input type="text" class="form-control" name="nationalId" required pattern="[0-9]{18}" maxlength="18">
+                                    <div class="error-message"></div>
+                                    <small class="form-hint">يجب أن يكون 18 رقماً</small>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label required">كلمة المرور</label>
+                                    <input type="password" class="form-control" name="password" required minlength="8">
+                                    <div class="error-message"></div>
+                                    <small class="form-hint">يجب أن تكون 8 أحرف على الأقل</small>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label required">تاريخ الميلاد</label>
+                                    <input type="date" class="form-control" name="birthDate" required>
+                                    <div class="error-message"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label required">الجنس</label>
+                                    <select class="form-control" name="gender" required>
+                                        <option value="">اختر الجنس</option>
+                                        <option value="male">ذكر</option>
+                                        <option value="female">أنثى</option>
+                                    </select>
+                                    <div class="error-message"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <div></div>
+                                <button type="button" class="btn btn-primary btn-next">التالي</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 2: Educational Information -->
+                        <div class="form-step" data-step="2">
+                            <h2>المعلومات التعليمية</h2>
+                            <p>أدخل معلوماتك التعليمية والمستندات المطلوبة</p>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">المستوى التعليمي</label>
+                                <select class="form-control" name="educationLevel" required>
+                                    <option value="">اختر المستوى التعليمي</option>
+                                    <option value="middle_school">متوسط</option>
+                                    <option value="high_school">ثانوي</option>
+                                    <option value="university">جامعي</option>
+                                </select>
+                                <div class="error-message"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">المؤسسة التعليمية الحالية</label>
+                                <input type="text" class="form-control" name="institution" placeholder="اسم المدرسة أو الجامعة">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">الصورة الشخصية</label>
+                                <div class="file-upload" data-file-type="photo">
+                                    <div class="upload-icon">
+                                        <i class="fas fa-user-circle"></i>
+                                    </div>
+                                    <p class="upload-text">اسحب الملف هنا أو انقر للاختيار</p>
+                                    <p class="upload-hint">الحد الأقصى: 2 ميجابايت، الصيغ: JPG، PNG</p>
+                                    <input type="file" name="photo" accept="image/*" style="display: none;" required>
+                                </div>
+                                <div class="error-message"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">الشهادة المدرسية</label>
+                                <div class="file-upload" data-file-type="certificate">
+                                    <div class="upload-icon">
+                                        <i class="fas fa-certificate"></i>
+                                    </div>
+                                    <p class="upload-text">اسحب الملف هنا أو انقر للاختيار</p>
+                                    <p class="upload-hint">الحد الأقصى: 5 ميجابايت، الصيغ: PDF، JPG، PNG</p>
+                                    <input type="file" name="certificate" accept=".pdf,image/*" style="display: none;" required>
+                                </div>
+                                <div class="error-message"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">كشف النقاط</label>
+                                <div class="file-upload" data-file-type="transcript">
+                                    <div class="upload-icon">
+                                        <i class="fas fa-file-alt"></i>
+                                    </div>
+                                    <p class="upload-text">اسحب الملف هنا أو انقر للاختيار</p>
+                                    <p class="upload-hint">الحد الأقصى: 5 ميجابايت، الصيغ: PDF، JPG، PNG</p>
+                                    <input type="file" name="transcript" accept=".pdf,image/*" style="display: none;" required>
+                                </div>
+                                <div class="error-message"></div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary btn-prev">السابق</button>
+                                <button type="button" class="btn btn-primary btn-next">التالي</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3: Course Selection -->
+                        <div class="form-step" data-step="3">
+                            <h2>اختيار الدورة</h2>
+                            <p>يرجى اختيار الدورة التي ترغب في التسجيل فيها</p>
+                            
+                            <div class="course-grid">
+                                <div class="course-card" data-course="digital-marketing">
+                                    <div class="course-icon">
+                                        <i class="fas fa-bullhorn"></i>
+                                    </div>
+                                    <h3 class="course-title">التسويق الرقمي</h3>
+                                    <p class="course-description">تعلم استراتيجيات التسويق الرقمي الحديثة</p>
+                                    <div class="course-price">20,000 دج</div>
+                                </div>
+                                
+                                <div class="course-card" data-course="web-development">
+                                    <div class="course-icon">
+                                        <i class="fas fa-code"></i>
+                                    </div>
+                                    <h3 class="course-title">تطوير الويب</h3>
+                                    <p class="course-description">أتقن HTML و CSS و JavaScript</p>
+                                    <div class="course-price">45,000 دج</div>
+                                </div>
+                                
+                                <div class="course-card" data-course="business-management">
+                                    <div class="course-icon">
+                                        <i class="fas fa-briefcase"></i>
+                                    </div>
+                                    <h3 class="course-title">إدارة الأعمال</h3>
+                                    <p class="course-description">تعلم أساسيات إدارة الأعمال والقيادة</p>
+                                    <div class="course-price">25,000 دج</div>
+                                </div>
+                                
+                                <div class="course-card" data-course="french" data-language="true">
+                                    <div class="course-icon">
+                                        <i class="fas fa-language"></i>
+                                    </div>
+                                    <h3 class="course-title">اللغة الفرنسية</h3>
+                                    <p class="course-description">شهادات معتمدة في اللغة الفرنسية</p>
+                                    <div class="course-price">حسب المستوى</div>
+                                </div>
+                                
+                                <div class="course-card" data-course="english" data-language="true">
+                                    <div class="course-icon">
+                                        <i class="fas fa-language"></i>
+                                    </div>
+                                    <h3 class="course-title">اللغة الإنجليزية</h3>
+                                    <p class="course-description">شهادات معتمدة في اللغة الإنجليزية</p>
+                                    <div class="course-price">حسب المستوى</div>
+                                </div>
+                                
+                                <div class="course-card" data-course="spanish" data-language="true">
+                                    <div class="course-icon">
+                                        <i class="fas fa-language"></i>
+                                    </div>
+                                    <h3 class="course-title">اللغة الإسبانية</h3>
+                                    <p class="course-description">شهادات معتمدة في اللغة الإسبانية</p>
+                                    <div class="course-price">حسب المستوى</div>
+                                </div>
+                                
+                                <div class="course-card" data-course="italian" data-language="true">
+                                    <div class="course-icon">
+                                        <i class="fas fa-language"></i>
+                                    </div>
+                                    <h3 class="course-title">اللغة الإيطالية</h3>
+                                    <p class="course-description">شهادات معتمدة في اللغة الإيطالية</p>
+                                    <div class="course-price">حسب المستوى</div>
+                                </div>
+                                
+                                <div class="course-card" data-course="german" data-language="true">
+                                    <div class="course-icon">
+                                        <i class="fas fa-language"></i>
+                                    </div>
+                                    <h3 class="course-title">اللغة الألمانية</h3>
+                                    <p class="course-description">شهادات معتمدة في اللغة الألمانية</p>
+                                    <div class="course-price">حسب المستوى</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Language Levels -->
+                            <div class="language-levels" style="display: none;">
+                                <h3>اختيار مستوى اللغة</h3>
+                                <div class="level-grid">
+                                    <!-- French Levels -->
+                                    <div class="level-card" data-level="a1" data-language="french">
+                                        <div class="level-name">A1</div>
+                                        <div class="level-price">15,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="a2" data-language="french">
+                                        <div class="level-name">A2</div>
+                                        <div class="level-price">18,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="b1" data-language="french">
+                                        <div class="level-name">B1</div>
+                                        <div class="level-price">22,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="b2" data-language="french">
+                                        <div class="level-name">B2</div>
+                                        <div class="level-price">25,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="c1" data-language="french">
+                                        <div class="level-name">C1</div>
+                                        <div class="level-price">30,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="c2" data-language="french">
+                                        <div class="level-name">C2</div>
+                                        <div class="level-price">35,000 دج</div>
+                                    </div>
+                                    
+                                    <!-- English Levels -->
+                                    <div class="level-card" data-level="a1" data-language="english">
+                                        <div class="level-name">A1</div>
+                                        <div class="level-price">15,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="a2" data-language="english">
+                                        <div class="level-name">A2</div>
+                                        <div class="level-price">18,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="b1" data-language="english">
+                                        <div class="level-name">B1</div>
+                                        <div class="level-price">22,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="b2" data-language="english">
+                                        <div class="level-name">B2</div>
+                                        <div class="level-price">25,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="c1" data-language="english">
+                                        <div class="level-name">C1</div>
+                                        <div class="level-price">30,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="c2" data-language="english">
+                                        <div class="level-name">C2</div>
+                                        <div class="level-price">35,000 دج</div>
+                                    </div>
+                                    
+                                    <!-- Spanish Levels -->
+                                    <div class="level-card" data-level="a1" data-language="spanish">
+                                        <div class="level-name">A1</div>
+                                        <div class="level-price">15,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="a2" data-language="spanish">
+                                        <div class="level-name">A2</div>
+                                        <div class="level-price">18,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="b1" data-language="spanish">
+                                        <div class="level-name">B1</div>
+                                        <div class="level-price">22,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="b2" data-language="spanish">
+                                        <div class="level-name">B2</div>
+                                        <div class="level-price">25,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="c1" data-language="spanish">
+                                        <div class="level-name">C1</div>
+                                        <div class="level-price">30,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="c2" data-language="spanish">
+                                        <div class="level-name">C2</div>
+                                        <div class="level-price">35,000 دج</div>
+                                    </div>
+                                    
+                                    <!-- Italian Levels -->
+                                    <div class="level-card" data-level="a1" data-language="italian">
+                                        <div class="level-name">A1</div>
+                                        <div class="level-price">15,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="a2" data-language="italian">
+                                        <div class="level-name">A2</div>
+                                        <div class="level-price">18,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="b1" data-language="italian">
+                                        <div class="level-name">B1</div>
+                                        <div class="level-price">22,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="b2" data-language="italian">
+                                        <div class="level-name">B2</div>
+                                        <div class="level-price">25,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="c1" data-language="italian">
+                                        <div class="level-name">C1</div>
+                                        <div class="level-price">30,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="c2" data-language="italian">
+                                        <div class="level-name">C2</div>
+                                        <div class="level-price">35,000 دج</div>
+                                    </div>
+                                    
+                                    <!-- German Levels -->
+                                    <div class="level-card" data-level="a1" data-language="german">
+                                        <div class="level-name">A1</div>
+                                        <div class="level-price">15,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="a2" data-language="german">
+                                        <div class="level-name">A2</div>
+                                        <div class="level-price">18,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="b1" data-language="german">
+                                        <div class="level-name">B1</div>
+                                        <div class="level-price">22,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="b2" data-language="german">
+                                        <div class="level-name">B2</div>
+                                        <div class="level-price">25,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="c1" data-language="german">
+                                        <div class="level-name">C1</div>
+                                        <div class="level-price">30,000 دج</div>
+                                    </div>
+                                    <div class="level-card" data-level="c2" data-language="german">
+                                        <div class="level-name">C2</div>
+                                        <div class="level-price">35,000 دج</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary btn-prev">السابق</button>
+                                <button type="button" class="btn btn-primary btn-next">التالي</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 4: Payment Information -->
+                        <div class="form-step" data-step="4">
+                            <h2>معلومات الدفع</h2>
+                            <p>اختر طريقة الدفع المناسبة لك وأكمل العملية</p>
+                            
+                            <div class="form-group">
+                                <label class="form-label required">طريقة الدفع</label>
+                                <select class="form-control" name="paymentMethod" required>
+                                    <option value="">اختر طريقة الدفع</option>
+                                    <option value="baridimob">بريدي موب Baridimob</option>
+                                    <option value="ccp">الحساب الجاري البريدي CCP</option>
+                                    <option value="poste">بريد الجزائر</option>
+                                </select>
+                                <div class="error-message"></div>
+                            </div>
+                            
+                            <div class="payment-details" style="display: none;">
+                                <div class="payment-accounts">
+                                    <div class="payment-account">
+                                        <p class="account-title">حساب بريدي موب:</p>
+                                        <p class="account-number">0123456789</p>
+                                    </div>
+                                    <div class="payment-account">
+                                        <p class="account-title">الحساب الجاري البريدي:</p>
+                                        <p class="account-number">123 456 789 123</p>
+                                    </div>
+                                    <div class="payment-account">
+                                        <p class="account-title">حساب بريد الجزائر:</p>
+                                        <p class="account-number">987 654 321 987</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label required">إثبات الدفع</label>
+                                    <div class="file-upload" data-file-type="payment">
+                                        <div class="upload-icon">
+                                            <i class="fas fa-receipt"></i>
+                                        </div>
+                                        <p class="upload-text">اسحب الملف هنا أو انقر للاختيار</p>
+                                        <p class="upload-hint">الحد الأقصى: 5 ميجابايت، الصيغ: PDF، JPG، PNG</p>
+                                        <input type="file" name="paymentProof" accept=".pdf,image/*" style="display: none;" required>
+                                    </div>
+                                    <div class="error-message"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="terms" name="terms" required>
+                                    <label class="form-check-label" for="terms">أوافق على <a href="#" target="_blank">الشروط والأحكام</a></label>
+                                </div>
+                                <div class="error-message"></div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary btn-prev">السابق</button>
+                                <button type="button" class="btn btn-primary btn-submit">
+                                    <i class="fas fa-paper-plane"></i>
+                                    إرسال الطلب
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>أكاديمية طريق الحرير</h3>
+                    <p>نحن نقدم أفضل الدورات التدريبية والتعليمية لتطوير مهاراتك وتحقيق أهدافك المهنية.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html#home">الرئيسية</a></li>
+                        <li><a href="index.html#about">من نحن</a></li>
+                        <li><a href="index.html#courses">الدورات</a></li>
+                        <li><a href="index.html#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تواصل معنا</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> +213 123 456 789</p>
+                        <p><i class="fas fa-envelope"></i> info@silkroadacademy.dz</p>
+                        <p><i class="fas fa-map-marker-alt"></i> الجزائر العاصمة، الجزائر</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 أكاديمية طريق الحرير. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
+    
+    <!-- Firebase Configuration -->
+    <script src="firebase-config.js"></script>
+    
+    <!-- Registration Script -->
+    <script src="registration.js"></script>
+</body>
+</html>
